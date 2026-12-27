@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Citywalk · 一次评价会改变哪条路线？</title>
+  <link href="/demo.css" rel="stylesheet">
+  <script type="module" src="/ui.mjs"></script>
+</head>
+<body>
+<main>
+  <header><strong>Citywalk</strong><span>城市探索助手　/　2.8.3</span></header>
+  <p class="tag">F4　个人推荐实验</p>
+  <h1>一次评价会改变哪条路线？</h1>
+  <p>给自己 45 分钟，从三个工业遗产点位里选两个。每个都符合本次兴趣，区别在于沿途还能看到园林、艺术或历史建筑。试着切换下面的反馈，看看哪条路线排在前面。</p>
+  <nav id="actions" aria-label="切换对照步骤"></nav>
+  <section aria-live="polite" aria-atomic="true">
+    <small id="meta">正在读取本机计算结果…</small>
+    <h2 id="best"></h2>
+    <p id="reason"></p>
+    <table>
+      <thead><tr><th>推荐顺序</th><th>兴趣覆盖</th><th>历史匹配</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <footer>本地演示使用虚构点位。每次启动都会用内存数据库和 2.8.3 排序代码重新计算这组对照。切换步骤只查看结果。这里没有调用地图、定位或模型服务。</footer>
+</main>
+</body>
+</html>

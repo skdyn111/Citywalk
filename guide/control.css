@@ -1,0 +1,96 @@
+.cg-guide {
+  --cg-ink:#103d34;
+  --cg-green:#11594b;
+  --cg-border:#d1e1d6;
+  display:grid;
+  gap:9px;
+  color:var(--cg-ink);
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.cg-guide[hidden],.cg-guide [hidden] {display:none!important}
+.cg-guide * {box-sizing:border-box;min-width:0}
+.cg-guide button {
+  appearance:none;font-family:inherit;cursor:pointer;touch-action:manipulation;
+  min-height:44px;border-radius:12px;padding:10px 6px;
+  font-size:.92rem;line-height:1.4;font-weight:650;
+  background:#e7f2ed;color:var(--cg-green);border:1px solid var(--cg-border)
+}
+.cg-guide button:disabled {opacity:.55;cursor:default}
+.cg-guide button:focus-visible {outline:3px solid #da7a23;outline-offset:2px}
+.cg-guide .cg-start,.cg-guide button.cg-consent {background:var(--cg-green);color:#fff;border-color:transparent}
+.cg-guide .cg-stop {background:#fff7e9;border-color:#efd4b5;color:#7c3514}
+.cg-guide .cg-views,.cg-guide .cg-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cg-guide .cg-views {padding:3px;gap:3px;background:#e9efe8;border-radius:15px}
+.cg-guide .cg-views button {background:none;border-color:transparent}
+.cg-guide .cg-views button[aria-pressed=true] {
+  color:#0e4b3b;background:#fff;box-shadow:0 1px 5px #354d2a19;border-color:#dce6d9
+}
+.cg-guide .cg-box {
+  border-radius:16px;overflow:hidden;background-color:#e9f0e4;
+  background-image:radial-gradient(#d2dfcf 1px,transparent 1px);background-size:14px 14px
+}
+.cg-guide svg {display:block;width:100%;max-height:290px}
+.cg-guide polyline {fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cg-guide .cg-other {stroke:#91aca1;stroke-width:4}
+.cg-guide .cg-edge {stroke:#fff;stroke-width:9}
+.cg-guide .cg-leg {stroke:#087059;stroke-width:5}
+.cg-guide .cg-link {stroke:#3d584a;stroke-width:1.4}
+.cg-guide .cg-pin {fill:#365849;stroke:#fff;stroke-width:2}
+.cg-guide .cg-goal {fill:#b14915}
+.cg-guide .cg-dot {fill:#1168ed;stroke:#fff;stroke-width:2.5}
+.cg-guide .cg-range {fill:#1c77ff;fill-opacity:.17;stroke:#3978e0;stroke-opacity:.72;stroke-width:1.2}
+.cg-guide svg text {font-size:12px;font-weight:700;fill:#fff}
+.cg-guide .cg-unit,.cg-guide .cg-north {fill:#375749;stroke:#e9f0e4;stroke-width:3;paint-order:stroke}
+.cg-guide .cg-scale {stroke:#375749;stroke-width:1.6;fill:none}
+.cg-guide .cg-legend {display:block;font-size:.78rem;line-height:1.5;color:#486357}
+.cg-guide .cg-panel,.cg-guide div.cg-consent {display:grid;gap:8px}
+.cg-guide p {margin:0;font-size:.88rem;line-height:1.6;color:#486157}
+.cg-guide .cg-metric {color:var(--cg-ink);font-weight:750;font-size:1.08rem;letter-spacing:-.015em}
+.cg-guide .cg-alert,.cg-guide .cg-close,.cg-guide .cg-policy {padding:10px 12px;border-radius:12px}
+.cg-guide .cg-alert {background:#fff1d8;color:#803d17}
+.cg-guide .cg-close {background:#dcf3e8;color:#084b3a;font-weight:650}
+.cg-guide .cg-policy {background:#eef3e9;color:#214d3e}
+.cg-guide div.cg-consent .cg-row {grid-template-columns:2fr 3fr}
+.cg-guide .cg-panel {gap:7px}
+.cg-guide .cg-cue {display:grid;gap:4px;padding:13px 15px;border-radius:14px;background:#e5f1ee;border-left:4px solid #147263}
+.cg-guide .cg-bearing {font-size:.83rem;color:#156053;font-weight:650}
+.cg-guide .cg-direction {font-size:1.16rem;line-height:1.45;letter-spacing:.005em}
+.cg-guide .cg-next {color:#32574e;font-size:.92rem}
+.cg-guide .cg-metric {margin-top:3px}
+.cg-guide .cg-moving {color:#1455a2;font-weight:650}
+.cg-guide .cg-reroute {background:#114f47;color:white}
+.cg-guide .cg-charge {line-height:1.5;color:#714527}
+.cg-guide .cg-instructions {padding:0;border:0;background:transparent}
+.cg-guide .cg-summary {cursor:pointer;padding:9px 0;font-size:.94rem}
+.cg-guide .cg-list {padding-inline-start:1.7rem;margin:0 0 7px;font-size:.94rem;line-height:1.65}
+.cg-guide .cg-step-line+.cg-step-line {margin-top:6px}
+.cg-guide .cg-space {color:#87420c;line-height:1.55}
+.cg-guide .cg-street,.cg-guide .cg-area {stroke:#c4641a;stroke-width:2;stroke-dasharray:5 4}
+.cg-guide .cg-area {fill:#e78f33;fill-opacity:.12}
+.cg-guide .cg-street {stroke-width:11;stroke-opacity:.8}
+.cg-guide .cg-turn {stroke:#fff;stroke-linecap:round;stroke-width:2.5;fill:none}
+.cg-guide .cg-course {fill:#1455c1;stroke:#fff;stroke-width:1.4}
+
+/* Keep the map, walking cue and the location action together on a handset. */
+@media (max-width:850px) {
+  html:has(meta[name=cw-handset]) #layout[data-stage=walk] {
+    & aside {padding-block:10px}
+    & .intro {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    & #heading {font-size:1.1rem;letter-spacing:0}
+    & #eyebrow {margin:0}
+    &:has(.destination) #blurb {display:none}
+    & #panel {overflow:clip;border-radius:17px}
+    & #map-slot:not(:empty):not(.folded) {margin:0;border-radius:0;height:clamp(210px,31svh,320px)}
+    & .map-tools {margin:7px 12px 0;gap:6px}
+    & .map-tools button {min-height:44px;padding:6px;font-size:.85rem;border-radius:12px;white-space:nowrap}
+    & .map-tools .text {order:3}
+    & #work {padding-top:10px;gap:6px}
+    & .destination {font-size:1.45rem}
+    & .cg-guide {gap:6px}
+    & .cg-cue {padding:9px 12px}
+    & .cg-direction {font-size:1.09rem}
+    & .cg-instructions,.cg-space {order:1}
+    & #actions {padding-top:9px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  }
+}

@@ -1,0 +1,330 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2352 1404" width="2352" height="1404" role="img" aria-labelledby="title description">
+<title id="title">Citywalk Batch2 · 运行库实体关系图 v6</title>
+<desc id="description">从实际 SQLite 结构生成，19 张运行表、23 个外键约束。箭头由父表指向子表。</desc>
+<defs><marker id="m006e61" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#006e61"/></marker><marker id="m924b11" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#924b11"/></marker><marker id="m607990" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#607990"/></marker></defs>
+<rect width="2352" height="1404" fill="#f4f8fb"/>
+<g font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="52" y="58" font-size="22" fill="#006e61" font-weight="700" text-anchor="start">CITYWALK  /  BATCH 2      ·      SQLITE   v6</text>
+<text x="52" y="120" font-size="46" fill="#15314a" font-weight="700" text-anchor="start">运行库实体关系图</text>
+<text x="52" y="166" font-size="23" fill="#496278" font-weight="400" text-anchor="start">19 张运行表  ·  23 个外键约束  ·  浅绿色为新增表</text>
+<text x="1000" y="67" font-size="24" fill="#15314a" font-weight="600" text-anchor="start">箭头从父表指向子表，数字表示每条父记录可关联的子记录数。</text>
+<text x="1000" y="112" font-size="21" fill="#496278" font-weight="400" text-anchor="start">0..1  至多一条　　　0..N  可有多条　　　×2  两个外键共用连线</text>
+<path d="M1000 158 h72" stroke="#006e61" stroke-width="3"/><text x="1090" y="165" font-size="21" fill="#006e61" font-weight="600" text-anchor="start">级联删除</text>
+<path d="M1290 158 h72" stroke="#924b11" stroke-width="3" stroke-dasharray="7 5"/><text x="1380" y="165" font-size="21" fill="#924b11" font-weight="600" text-anchor="start">外键置空</text>
+<path d="M1580 158 h72" stroke="#607990" stroke-width="3"/><text x="1670" y="165" font-size="21" fill="#607990" font-weight="600" text-anchor="start">默认约束</text>
+<g>
+<desc data-fk="attempts.0">budgets (id) → attempts (bid) · ON DELETE NO ACTION</desc>
+<path d="M1818 595 h104" fill="none" stroke="#607990" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m607990)"/>
+<rect x="1845" y="584" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="1871" y="600.5" font-size="16" fill="#607990" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+<g>
+<desc data-fk="budgets.0">sessions (uid, sid) → budgets (uid, sid) · ON DELETE NO ACTION</desc>
+<desc data-fk="budgets.1">sessions (sid) → budgets (sid) · ON DELETE NO ACTION</desc>
+<path d="M1350 595 h104" fill="none" stroke="#607990" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m607990)"/>
+<rect x="1367" y="584" width="72" height="22" rx="6" fill="#f4f8fb"/>
+<text x="1403" y="600.5" font-size="16" fill="#607990" font-weight="600" text-anchor="middle">0..N ×2</text>
+</g>
+<g>
+<desc data-fk="budgets.2">users (uid) → budgets (uid) · ON DELETE SET NULL</desc>
+<path d="M845 504 V479 H1560 V502" fill="none" stroke="#924b11" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m924b11)" stroke-dasharray="7 5"/>
+<rect x="1354" y="468" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="1380" y="484.5" font-size="16" fill="#924b11" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+
+<g>
+<desc data-fk="events.0">trips (id) → events (trip) · ON DELETE CASCADE</desc>
+<path d="M701 977 v105" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="675" y="1019" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="701" y="1035.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+<g>
+<desc data-fk="guest_credentials.0">users (uid) → guest_credentials (uid) · ON DELETE CASCADE</desc>
+<path d="M750 504 V421 H1155 V399" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="912" y="410" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="938" y="426.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..1</text>
+</g>
+<g>
+<desc data-fk="operations.0">budgets (id) → operations (bid) · ON DELETE NO ACTION</desc>
+<path d="M1604 687 V755 H1155 V792" fill="none" stroke="#607990" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m607990)"/>
+<rect x="1307" y="744" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="1333" y="760.5" font-size="16" fill="#607990" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+<g>
+<desc data-fk="plan_checks.0">operations (bid, op) → plan_checks (bid, current_op) · ON DELETE NO ACTION</desc>
+<path d="M1350 885 h104" fill="none" stroke="#607990" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m607990)"/>
+<rect x="1377" y="874" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="1403" y="890.5" font-size="16" fill="#607990" font-weight="600" text-anchor="middle">0..1</text>
+</g>
+<g>
+<desc data-fk="plan_checks.1">budgets (id) → plan_checks (bid) · ON DELETE NO ACTION</desc>
+<path d="M1710 687 V792" fill="none" stroke="#607990" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m607990)"/>
+<rect x="1684" y="730" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="1710" y="746.5" font-size="16" fill="#607990" font-weight="600" text-anchor="middle">0..1</text>
+</g>
+<g>
+<desc data-fk="preference_criteria.0">preference_profiles (id) → preference_criteria (profile_id) · ON DELETE CASCADE</desc>
+<path d="M520 305 h-104" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="441" y="294" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="467" y="310.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+<g>
+<desc data-fk="preference_profiles.0">users (uid) → preference_profiles (uid) · ON DELETE CASCADE</desc>
+<path d="M701 504 v-105" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="675" y="439" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="701" y="455.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+<g>
+<desc data-fk="quota_reservations.0">budgets (sid, id) → quota_reservations (sid, bid) · ON DELETE NO ACTION</desc>
+<path d="M1818 641 H1860 V1176 H1820" fill="none" stroke="#607990" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m607990)"/>
+<rect x="1834" y="907" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="1860" y="923.5" font-size="16" fill="#607990" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+<g>
+<desc data-fk="quota_reservations.1">attempts (attempt_id) → quota_reservations (attempt_id) · ON DELETE SET NULL</desc>
+<path d="M2286 595 H2320 V1296 H1700 V1269" fill="none" stroke="#924b11" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m924b11)" stroke-dasharray="7 5"/>
+<rect x="2022" y="1285" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="2048" y="1301.5" font-size="16" fill="#924b11" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+<g>
+<desc data-fk="quota_reservations.2">quota_scopes (scope_id) → quota_reservations (scope_id) · ON DELETE NO ACTION</desc>
+<path d="M1350 1175 h104" fill="none" stroke="#607990" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m607990)"/>
+<rect x="1377" y="1164" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="1403" y="1180.5" font-size="16" fill="#607990" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+
+<g>
+<desc data-fk="rejected_walks.0">attempts (bid, op) → rejected_walks (bid, op) · ON DELETE CASCADE</desc>
+<path d="M2105 687 v105" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="2079" y="729" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="2105" y="745.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..1</text>
+</g>
+<g>
+<desc data-fk="route_feedback.0">trips (id) → route_feedback (trip_id) · ON DELETE CASCADE</desc>
+<path d="M600 977 V1031 H230 V1082" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="414" y="1020" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="440" y="1036.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..1</text>
+</g>
+<g>
+<desc data-fk="sessions.0">users (uid) → sessions (uid) · ON DELETE SET NULL</desc>
+<path d="M882 595 h104" fill="none" stroke="#924b11" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m924b11)" stroke-dasharray="7 5"/>
+<rect x="909" y="584" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="935" y="600.5" font-size="16" fill="#924b11" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+<g>
+<desc data-fk="trip_snapshots.0">trips (id) → trip_snapshots (trip_id) · ON DELETE CASCADE</desc>
+<path d="M520 885 h-104" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="441" y="874" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="467" y="890.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..1</text>
+</g>
+<g>
+<desc data-fk="trips.0">budgets (uid, id) → trips (uid, bid) · ON DELETE NO ACTION</desc>
+<path d="M1504 687 V718 H785 V792" fill="none" stroke="#607990" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m607990)"/>
+<rect x="989" y="707" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="1015" y="723.5" font-size="16" fill="#607990" font-weight="600" text-anchor="middle">0..1</text>
+</g>
+<g>
+<desc data-fk="trips.1">users (uid) → trips (uid) · ON DELETE CASCADE</desc>
+<path d="M701 687 v105" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="675" y="729" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="701" y="745.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+<g>
+<desc data-fk="user_preferences.0">users (uid) → user_preferences (uid) · ON DELETE CASCADE</desc>
+<path d="M790 504 V450 H1610 V399" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="1196" y="439" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="1222" y="455.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+
+<g>
+<desc data-fk="walk_requests.0">trips (uid, id) → walk_requests (uid, trip_id) · ON DELETE CASCADE</desc>
+<path d="M520 843 H468 V644 H416" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="442" y="731" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="468" y="747.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..1</text>
+</g>
+<g>
+<desc data-fk="walk_requests.1">users (uid) → walk_requests (uid) · ON DELETE CASCADE</desc>
+<path d="M520 595 h-104" fill="none" stroke="#006e61" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m006e61)"/>
+<rect x="441" y="584" width="52" height="22" rx="6" fill="#f4f8fb"/>
+<text x="467" y="600.5" font-size="16" fill="#006e61" font-weight="600" text-anchor="middle">0..N</text>
+</g>
+<g data-table="attempts" transform="translate(1924 504)">
+<title>attempts · bid, op, attempt_id, seq, kind, status</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#924b11" font-weight="700" text-anchor="start">attempts</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">调用尝试 · 序号与结算状态</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#924b11" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">bid, op</text>
+<text x="19" y="161" font-size="16" fill="#924b11" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">bid</text>
+</g>
+<g data-table="budgets" transform="translate(1456 504)">
+<title>budgets · id, uid, sid, mode, opened</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#235794" font-weight="700" text-anchor="start">budgets</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">规划单据 · 会话、用途与模式</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#235794" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">id</text>
+<text x="19" y="161" font-size="16" fill="#235794" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">uid, sid</text>
+</g>
+<g data-table="config" transform="translate(1924 214)">
+<title>config · env, policy_hash</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#235794" font-weight="700" text-anchor="start">config</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">环境标记与计量策略摘要</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#235794" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">env</text>
+<text x="19" y="161" font-size="16" fill="#235794" font-weight="700" text-anchor="start">值</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">policy_hash</text>
+</g>
+<g data-table="events" transform="translate(520 1084)">
+<title>events · trip, revision, withdrawn</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#635493" font-weight="700" text-anchor="start">events</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">标签修订 · 版本及撤回标记</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#635493" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">trip, revision</text>
+<text x="19" y="161" font-size="16" fill="#635493" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">trip</text>
+</g>
+<g data-table="guest_credentials" transform="translate(988 214)">
+<title>guest_credentials · uid, token_hash, audience, issued_at, expires_at, revoked_at</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#235794" font-weight="700" text-anchor="start">guest_credentials</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">设备保留 · 凭据轮换和到期</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#235794" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">uid</text>
+<text x="19" y="161" font-size="16" fill="#235794" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">uid</text>
+</g>
+<g data-table="operations" transform="translate(988 794)">
+<title>operations · bid, op, revision, purpose, last_index, walk_action, walk_version</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#235794" font-weight="700" text-anchor="start">operations</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">操作记录 · 去重与状态推进</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#235794" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">bid, op</text>
+<text x="19" y="161" font-size="16" fill="#235794" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">bid</text>
+</g>
+<g data-table="plan_checks" transform="translate(1456 794)">
+<title>plan_checks · bid, revision, profile_version, expires, state, current_op, confirm_hash</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#235794" font-weight="700" text-anchor="start">plan_checks</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">核验状态 · 修订与确认资格</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#235794" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">bid</text>
+<text x="19" y="161" font-size="16" fill="#235794" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">bid, current_op</text>
+</g>
+<g data-table="preference_criteria" transform="translate(52 214)">
+<title>preference_criteria · profile_id, position, interest_key, label, weight, category, keywords, evidence, confirmed</title>
+<rect width="362" height="183" rx="14" fill="#e7f8f1" stroke="#006e61" stroke-width="2.4"/>
+<text x="19" y="39" font-size="25" fill="#006e61" font-weight="700" text-anchor="start">preference_criteria</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">兴趣条件 · 顺序、权重与确认定义</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#006e61" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">profile_id, interest_key</text>
+<text x="19" y="161" font-size="16" fill="#006e61" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">profile_id</text>
+</g>
+<g data-table="preference_profiles" transform="translate(520 214)">
+<title>preference_profiles · id, uid, name, pace, crowd, novelty, version, selected</title>
+<rect width="362" height="183" rx="14" fill="#e7f8f1" stroke="#006e61" stroke-width="2.4"/>
+<text x="19" y="39" font-size="25" fill="#006e61" font-weight="700" text-anchor="start">preference_profiles</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">个人方案 · 每人至多选中一份</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#006e61" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">id</text>
+<text x="19" y="161" font-size="16" fill="#006e61" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">uid</text>
+</g>
+<g data-table="quota_reservations" transform="translate(1456 1084)">
+<title>quota_reservations · scope_id, dispatch_id, sid, bid, attempt_id, state, reserved_at, settled_at</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#924b11" font-weight="700" text-anchor="start">quota_reservations</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">计量流水 · 同一派发分层预占</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#924b11" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">scope_id, dispatch_id</text>
+<text x="19" y="161" font-size="16" fill="#924b11" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">sid, bid, attempt_id, scope_id</text>
+</g>
+<g data-table="quota_scopes" transform="translate(988 1084)">
+<title>quota_scopes · scope_id, level, subject_ref, resource, cap</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#924b11" font-weight="700" text-anchor="start">quota_scopes</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">四层额度 · 资源上限</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#924b11" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">scope_id</text>
+<text x="19" y="161" font-size="16" fill="#924b11" font-weight="700" text-anchor="start">值</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">level, subject_ref, resource, cap</text>
+</g>
+<g data-table="rejected_walks" transform="translate(1924 794)">
+<title>rejected_walks · bid, op</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#924b11" font-weight="700" text-anchor="start">rejected_walks</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">步行请求 · 明确拒绝的记录</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#924b11" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">bid, op</text>
+<text x="19" y="161" font-size="16" fill="#924b11" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">bid, op</text>
+</g>
+<g data-table="route_feedback" transform="translate(52 1084)">
+<title>route_feedback · trip_id, revision, stars, pace_feel, too_much_backtrack, withdrawn, stay_feedback</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#635493" font-weight="700" text-anchor="start">route_feedback</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">路线体验 · 评分、节奏、折返和停留</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#635493" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">trip_id</text>
+<text x="19" y="161" font-size="16" fill="#635493" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">trip_id</text>
+</g>
+<g data-table="sessions" transform="translate(988 504)">
+<title>sessions · sid, uid, token_hash, opened_at, expires_at, state, audience</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#235794" font-weight="700" text-anchor="start">sessions</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">会话 · 同一访客至多一份有效</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#235794" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">sid</text>
+<text x="19" y="161" font-size="16" fill="#235794" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">uid</text>
+</g>
+<g data-table="trip_snapshots" transform="translate(52 794)">
+<title>trip_snapshots · trip_id, draft, preference</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#635493" font-weight="700" text-anchor="start">trip_snapshots</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">行程快照 · 表单和方案版本</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#635493" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">trip_id</text>
+<text x="19" y="161" font-size="16" fill="#635493" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">trip_id</text>
+</g>
+<g data-table="trips" transform="translate(520 794)">
+<title>trips · id, uid, bid, saved_at, walk_state, walk_version, stop_count, stop_index, walk_expires, started_at, ended_at, version, withdrawn, ratings, first_feedback</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#635493" font-weight="700" text-anchor="start">trips</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">行程 · 确认、执行进度与标签</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#635493" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">id</text>
+<text x="19" y="161" font-size="16" fill="#635493" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">uid, bid</text>
+</g>
+<g data-table="user_preferences" transform="translate(1456 214)">
+<title>user_preferences · uid, pref_key, value</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#235794" font-weight="700" text-anchor="start">user_preferences</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">主动设置 · 标签、节奏与折返</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#235794" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">uid, pref_key</text>
+<text x="19" y="161" font-size="16" fill="#235794" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">uid</text>
+</g>
+<g data-table="users" transform="translate(520 504)">
+<title>users · uid, quota_alias, created, version, personalize</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#235794" font-weight="700" text-anchor="start">users</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">访客 · 个性化开关和全局版本</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#235794" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">uid</text>
+<text x="19" y="161" font-size="16" fill="#235794" font-weight="700" text-anchor="start">值</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">quota_alias, version, personalize</text>
+</g>
+<g data-table="walk_requests" transform="translate(52 504)">
+<title>walk_requests · request_id, uid, draft, status, version, created_at, updated_at, expires_at, trip_id, preference</title>
+<rect width="362" height="183" rx="14" fill="white" stroke="#ccdae6" stroke-width="1.5"/>
+<text x="19" y="39" font-size="25" fill="#635493" font-weight="700" text-anchor="start">walk_requests</text>
+<text x="19" y="73" font-size="19" fill="#496278" font-weight="500" text-anchor="start">已存计划 · 恢复后重新核验</text>
+<path d="M19 92 H343" stroke="#cedde4"/>
+<text x="19" y="126" font-size="16" fill="#635493" font-weight="700" text-anchor="start">PK</text><text x="64" y="126" font-size="18" fill="#15314a" font-weight="400" text-anchor="start">request_id</text>
+<text x="19" y="161" font-size="16" fill="#635493" font-weight="700" text-anchor="start">FK</text><text x="64" y="161" font-size="17" fill="#15314a" font-weight="400" text-anchor="start">uid, trip_id</text>
+</g>
+<text x="1932" y="1115" font-size="23" fill="#006e61" font-weight="700" text-anchor="start">偏好与历史</text>
+<text x="1932" y="1156" font-size="19" fill="#496278" font-weight="400" text-anchor="start">每份方案有 1 至 8 个已确认条件。</text>
+<text x="1932" y="1191" font-size="19" fill="#496278" font-weight="400" text-anchor="start">计划和回执可保留当时的条件。</text>
+<text x="1932" y="1226" font-size="19" fill="#496278" font-weight="400" text-anchor="start">再次使用须校验归属和版本。</text>
+<path d="M52 1325 H2286" stroke="#cedde4" stroke-width="2"/>
+<text x="52" y="1370" font-size="20" fill="#496278" font-weight="400" text-anchor="start">PK 为主键，FK 仅列出本表引用字段。完整约束见 schema.sql。</text>
+<text x="2286" y="1370" font-size="20" fill="#496278" font-weight="500" text-anchor="end">清除访客数据会删除方案和条件，累计调用计量保留。</text>
+</g>
+</svg>
