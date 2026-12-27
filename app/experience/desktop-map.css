@@ -1,0 +1,31 @@
+#layout #landscape:has(+ #desktop-map:not([hidden])){display:none}
+#desktop-map .map-tools{margin:2px 0 0}
+#desktop-map .map-tools .secondary{font-size:1rem}
+@media(min-width:860px) and (max-height:790px){
+  #layout[data-stage=walk] #desktop-map iframe{height:clamp(215px,36vh,315px)}
+}
+#desktop-map{margin-top:18px;min-width:0}
+#desktop-map iframe{display:block;width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:20px;background:#f4f1e6;height:clamp(255px,44vh,440px)}
+/* A narrow first paint can leave the SDK copyright empty. Let the SDK
+   finish layout at 360 px, then fit the same iframe to its true width.
+   No map content is shown until the SDK has supplied attribution. */
+#desktop-map[data-state=loading] .map-host{overflow:hidden;visibility:hidden}
+#desktop-map[data-preparing] iframe{min-width:362px;min-height:350px}
+#desktop-map[data-state=folded] .map-host{height:0;overflow:clip;visibility:hidden}
+#desktop-map .line{margin-top:5px;flex-wrap:wrap;gap:0 12px}
+#desktop-map .line span{flex:1 1 130px}
+#desktop-map button{white-space:nowrap;padding-inline:0;font-size:.82rem}
+#desktop-map button[hidden]{display:none}
+/* Narrow cold loads need enough room for the SDK's own attribution.
+   Use the screen edges, without resizing the map canvas in isolation. */
+@media(max-width:355px){
+ #desktop-map .map-host{margin-inline:calc(-1 * var(--gap))}
+ #desktop-map .map-host iframe{border-inline:0;border-radius:0}
+}
+@media(max-width:479px){#desktop-map .line span{flex-basis:100%}}
+.cw-focused{outline:2px solid #bb5b2a;outline-offset:3px}
+.timeline li:has(.pin[role=button]){cursor:pointer;scroll-margin:95px}
+.timeline .cw-focused{border-radius:8px}
+[data-map-preview][aria-pressed=true]{font-weight:bold;color:#a04920}
+.radio.cw-focused,.route.cw-focused{scroll-margin:95px}
+@media(max-width:859px){#desktop-map iframe{height:clamp(225px,35vh,350px)}}

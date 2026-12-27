@@ -1,0 +1,25 @@
+/* Keep the complete SDK viewport, zoom controls, logo and copyright above the sheet. */
+#map:has(>.real-map){background:#f1f5ef}
+#map .real-map{position:absolute;inset:0 0 20px;display:flex;flex-direction:column;background:#f1f5ef}
+#app.expanded #map .real-map{bottom:0}
+#map .real-map[hidden],#map .real-map [hidden]{display:none}
+#map .real-map .map-host{flex:1;min-height:0;overflow:hidden}
+#map .real-map iframe{display:block;width:100%;height:100%;border:0}
+#map .real-map[data-state=loading] iframe{min-width:362px;min-height:350px}
+#map .real-map:not(.handset-map)[data-state=loading] iframe{visibility:hidden}
+/* Hidden cross-origin frames can stop painting. The child conceals its plot until it is ready. */
+#map .handset-map[data-state=loading] iframe{pointer-events:none}
+.real-status{display:flex;align-items:center;gap:9px;padding:0 12px;min-height:36px;color:var(--green);background:var(--paper)}
+.real-hint{flex:1;min-width:0;font-size:12px;line-height:1.45}
+.real-status button.real-action{min-height:36px;min-width:40px;font-size:13px;font-weight:bold;color:var(--green)}
+.real-status button.round{height:36px;width:36px}
+.real-status button[aria-expanded=true] svg{transform:rotate(45deg)}
+.real-status button:disabled{opacity:.55}
+.real-map:not([data-state=ready]) .real-status{position:absolute;inset:45% auto auto 50%;transform:translate(-50%,-25%);width:calc(100% - 30px);max-width:355px;border-radius:12px;background:white;padding-block:8px}
+.real-map[data-state=stopped] .real-hint{color:#80431f}
+@media(max-height:650px){.real-status{padding-inline:8px;gap:6px}}
+#app #map[data-parked=true]{display:block!important;visibility:hidden;pointer-events:none;position:absolute;inset:55px 0 auto;height:36%;overflow:hidden}
+#map .handset-map:not([data-state=ready]) .real-status{top:54%;box-shadow:0 4px 15px #1638290f}
+#map .handset-map:not([data-state=ready]) .real-action{background:#e5f2ed;border-radius:10px;padding:8px 12px;min-height:42px}
+#map .handset-map .real-status .real-action{white-space:nowrap}
+#map .handset-map[data-state=stopped]{background:#e7f1e8 url('/experience/lakeside.svg') center 55%/cover no-repeat}

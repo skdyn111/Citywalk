@@ -1,0 +1,31 @@
+.recap-map .line {gap:8px;flex-wrap:wrap}
+.recap-fit {margin-left:auto;color:var(--green);font-size:.86rem;min-height:40px;background:var(--soft);padding:8px 12px}
+.recap-frame {border-radius:18px;background:#edf4ed;overflow:hidden;scroll-margin-block:76px 98px}
+.recap-canvas {position:relative;height:clamp(246px,36svh,335px)}
+.recap-canvas.expanded {height:clamp(280px,calc(100svh - 252px),620px)}
+.recap-canvas .cwmap-viewport {cursor:grab}
+.recap-canvas .cwmap-viewport:active {cursor:grabbing}
+.recap-canvas button {min-height:0}
+.recap-canvas .cwmap-pin:active:not(:disabled) {transform:translate(-50%,-50%)}
+.recap-canvas .cwmap-notice,.recap-canvas .cwmap-tools {bottom:12px}
+.recap-canvas .cwmap-pin[data-status=arrived] .cwmap-dot,.recap-reached::before {background:#075a48;color:white}
+.recap-canvas .cwmap-pin[data-status=pending] .cwmap-dot,.recap-pending::before {background:#fff;color:#506562;border:2px solid #697d78}
+.recap-canvas .cwmap-pin[aria-pressed=true] .cwmap-dot {outline:3px solid #ffb341}
+.recap-canvas .cwmap-paths polyline[data-status=pending] {stroke:#687d7d;stroke-dasharray:7 7;stroke-width:4}
+.recap-canvas .cwmap-paths polyline.cwmap-faded {opacity:.52}
+.recap-info {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;color:#245545;font-size:.83rem}
+.recap-state,.recap-hint {color:var(--muted)}
+.recap-reached,.recap-pending {display:inline-flex;align-items:center;gap:6px}
+.recap-reached::before,.recap-pending::before {content:'';border-radius:50%;width:11px;height:11px;box-sizing:border-box}
+.recap-caption {font-size:.79rem;margin-top:-6px}
+.recap-stations {list-style:none;padding:0}
+.recap-stations li {position:relative}
+.recap-stations li:not(:last-child)::before {content:'';position:absolute;top:38px;bottom:-8px;left:22px;border-left:2px dotted #bdcfc2}
+.recap-station {display:flex;padding:10px 7px;gap:12px;width:100%;text-align:left;align-items:flex-start;font-weight:400}
+.recap-station[aria-pressed=true] {background:#fff0d3}
+.recap-num {display:grid;place-items:center;position:relative;flex:none;width:30px;height:30px;border-radius:50%;font-size:.84rem;font-weight:700;background:#ffcc78}
+.recap-stations [data-status=arrived] .recap-num {background:#075a48;color:#fff}
+.recap-stations [data-status=pending] .recap-num {background:#fff;color:#506562;border:2px solid #697d78}
+.recap-station b {display:block;margin:4px 0 3px}
+.timeline [data-progress=arrived] .pin {background:#075a48;color:#fff}
+.timeline [data-progress=pending] .pin {border:2px solid #697d78;background:#fff;color:#506562}

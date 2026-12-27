@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffef9">
+<title>Citywalk · 城市漫步</title>
+<link rel="icon" href="/experience/lakeside.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/r1/base.css">
+<link rel="stylesheet" href="/r1/street.css">
+<link rel="stylesheet" href="/r1/real-map.css">
+<link rel="stylesheet" href="/r1/smart.css">
+<link rel="stylesheet" href="/experience/stop-guide.css">
+<link rel="stylesheet" href="/r1/batch2.css">
+<script type="module" src="/r1/main.mjs"></script>
+</head>
+<body>
+<main id="app" class="plain">
+<header id="top"></header>
+<section id="map" aria-label="街区地图"></section>
+<section id="sheet" aria-label="漫步规划">
+<div class="grip"></div><div id="main" class="inner">正在连接行程服务…</div>
+<div class="footer" id="footer"></div></section>
+<section id="layer" hidden></section>
+<div id="toast" role="status" hidden></div>
+<div id="progress" hidden role="status">正在核对行程…</div>
+</main>
+</body></html>
